@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos MotosMyM</title>
+
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    
+    <style>
+        :root {
+            --primario: #ff4757;
+            --fondo-oscuro: #0a0a0c;
+            --fondo-claro: #1c1c21;
+            --whatsapp: #25d366;
+        }
+
+        /* FONDO ESTILO FIBRA DE CARBONO */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, var(--fondo-claro) 0%, var(--fondo-oscuro) 100%);
+            background-attachment: fixed;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com');
+            opacity: 0.4; z-index: -1;
+        }
+
+        /* ENCABEZADO */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0,0,0,0.7);
+            border-bottom: 3px solid var(--primario);
+        }
+
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin: 0; color: white; }
+        h1 span { color: var(--primario); }
+
+        /* BUSCADOR */
+        .search-box { margin-top: 20px; }
+        #buscador {
+            padding: 12px 25px; width: 80%; max-width: 400px;
+            border-radius: 30px; border: 2px solid var(--primario);
+            background: rgba(255,255,255,0.1); color: white; outline: none;
+        }
+
+        /* GRID DE PRODUCTOS */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; padding: 20px;
+            text-align: center; transition: 0.4s;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--primario); }
+
+        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+
+        .price { 
+            font-family: 'Orbitron', sans-serif; font-size: 1.6rem; 
+            color: var(--primario); margin: 15px 0; 
+        }
+
+        /* BOTONES */
+        .btn-ws {
+            display: block; background: var(--whatsapp); color: white;
+            padding: 12px; border-radius: 8px; text-decoration: none;
+            font-weight: bold; transition: 0.3s;
+        }
+
+        .btn-ws:hover { background: #1eb954; transform: scale(1.05); }
+
+        #btn-subir {
+            position: fixed; bottom: 30px; left: 30px;
+            background: var(--primario); color: white; border: none;
+            width: 50px; height: 50px; border-radius: 50%;
+            cursor: pointer; display: none; z-index: 100;
+        }
+
+        /* FOOTER */
+        footer { background: #000; padding: 40px; text-align: center; margin-top: 50px; }
+        .socials i { font-size: 2rem; margin: 0 15px; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Repuestos<span> Motos</span> MyM</h1>
+        <div class="search-box">
+            <input type="text" id="buscador" placeholder="Buscar pieza..." onkeyup="filtrar()">
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="catalogo" class="product-grid"></div>
+    </div>
+
+    <button id="btn-subir"><i class="fas fa-arrow-up"></i></button>
+
+    <footer>
+        <div class="socials">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <p>Av. Motociclista 123 | +54 9 11 3128-4700</p>
+    </footer>
+
+    <script>
+        // --- 1. CONFIGURACIÓN ---
+        const miNombre = "RepuestosMyM"; 
+        const miTelefono = "5491131284700"; 
+
+        // --- 2. TUS 100 PRODUCTOS ---
+        // Edita estos datos. Puedes copiar y pegar la línea para llegar a 100.
+        const productos = [
+            { id: 1, nombre: "arbol leva competicion Titan150 cruce 6mm", precio: "45.000", img: "arbol leva competicion titan 150 cruce 6mm.jpeg", desc: "stock" },
+            { id: 2, nombre: "automatico arranque con fusible", precio: "12.500", img: "automatico arranque con fusible.jpeg", desc: "" },
+            { id: 3, nombre: "automatico arranque sin fusible", precio: "12.500", img: "automatico arranque sin fusible.jpeg", desc: "" },
+            { id: 4, nombre: "balancin valvulas New Wave S", precio: "12.500", img: "balancin valvulas new wave s copy.jpeg", desc: "" },
+            { id: 5, nombre: "barrales suspension Rx150", precio: "12.500", img: "barrales de suspension rx150.jpeg", desc: "" },
+            { id: 6, nombre: "barrales suspension Skua150", precio: "12.500", img: "barrales suspension skua 150.jpeg", desc: "" },
+            { id: 7, nombre: "bobina de alta Smash", precio: "12.500", img: "Bobina de alta smash.jpeg", desc: "" },
+            { id: 8, nombre: "bomba nafta Cb250 Twister", precio: "12.500", img: "bomba nafta cb 250 twister.jpeg", desc: "" },
+            { id: 12,nombre: "bomba nafta   Ybr250", precio: "12.500", img: "bomba nafta ybr 250.jpeg", desc: "" },
+            { id: 13,nombre: "caballete Ns200", precio: "12.500", img: "caballete ns200.jpeg", desc: "" },
+            { id: 14,nombre: "caballete Rouser135", precio: "12.500", img: "caballete rouser 135.jpeg", desc: "" },
+            { id: 15,nombre: "caballete Rx150", precio: "12.500", img: "caballete rx 150.jpeg", desc: "" },
+            { id: 16,nombre: "cadena transmision 428hx118l", precio: "12.500", img: "cadena transmision 428hx118l.jpeg", desc: "" },
+            { id: 17,nombre: "Calcos pegatinas", precio: "12.500", img: "Calcos pegatinas.jpeg", desc: "" },
+            { id: 18,nombre: "carburador Smash110", precio: "12.500", img: "carburador smash110.jpeg", desc: "" },
+            { id: 19,nombre: "casco abierto", precio: "12.500", img: "casco abierto.jpeg", desc: "" },
+            { id: 20,nombre: "casco integral", precio: "12.500", img: "casco integral.jpeg", desc: "" },
+            { id: 21,nombre: "Cree led h4 sin cooler", precio: "12.500", img: "Cree led h4 sin cooler.jpeg", desc: "" },
+            { id: 22,nombre: "Cree led s6 h4 con cooler 3 caras", precio: "12.500", img: "Cree led s6 h4 con cooler 3 caras.jpeg", desc: "" },
+            { id:23, nombre: "espejos Smash110", precio: "12.500", img: "espejos smash 110.jpeg", desc: "" },
+            { id: 24,nombre: "estator Rx150", precio: "12.500", img: "Estator rx 150.jpeg", desc: "" },
+            { id:25, nombre: "faro delantero Smash", precio: "12.500", img: "faro delantero smash.jpeg", desc: "" },
+            { id:26, nombre: "faro trasero GLH150", precio: "12.500", img: "faro trasero glh 150.jpeg", desc: "" },
+            { id:27, nombre: "faro trasero Smash110 Zb110", precio: "12.500", img: "faro trasero smash 110 zb 110.jpeg", desc: "" },
+            { id:28, nombre: "faro giro Rx150", precio: "12.500", img: "Faros giro rx 150.jpeg", desc: "" },
+            { id:29, nombre: "faro giro titan 200", precio: "12.500", img: "Faros giros titan 2000 x juego.jpeg", desc: "" },
+            { id:30, nombre: "filtro aire competicion 65x100mm", precio: "12.500", img: "filtro aire competicion 65x100mm.jpeg", desc: "" },
+            { id:31, nombre: "filtro aire conico 39mm", precio: "12.500", img: "filtro aire conico 39mm.jpeg", desc: "" },
+            { id:32, nombre: "filtro aire conico 60mm", precio: "12.500", img: "filtro aire conico 60mm.jpeg", desc: "" },
+            { id:33, nombre: "filtro de aire Skua150", precio: "12.500", img: "filtro aire skua 150.jpeg", desc: "" },
+            { id:34, nombre: "instalacion electrica Rx150", precio: "12.500", img: "instalacion electrica rx 150.jpeg", desc: "" },
+            { id:35, nombre: "faro giro New Wave s 110", precio: "12.500", img: "Juego faros de giro new wave s 110.jpeg", desc: "" },
+            { id:36, nombre: "juntas motor Smash110", precio: "12.500", img: "juntas motor smash 110.jpeg", desc: "" },
+            { id:37, nombre: "kit completo Titan150", precio: "12.500", img: "kit completo titan 150.jpeg", desc: "" },
+            { id:38, nombre: "leva competicion Titan 150 cruce 5.2mm", precio: "12.500", img: "leva competicion titan 150 cruce 5.2mm.jpeg", desc: "" },
+            { id:39, nombre: "llave contacto Skua 150 llave larga", precio: "12.500", img: "llave contacto skua 150 llave larga.jpeg", desc: "" },
+            { id:40, nombre: "llave contacto Smash.jpeg", precio: "12.500", img: "llave contacto smash.jpeg", desc: "" },
+            { id:41, nombre: "llave contacto Titan 150", precio: "12.500", img: "llave contacto titan 150.jpeg", desc: "" },
+            { id:42, nombre: "llave contacto y asiento Smash 110.jpeg", precio: "12.500", img: "llave contacto y asiento smash 110.jpeg", desc: "" },
+            { id:43, nombre: "llave contacto Ybr 125 chino", precio: "12.500", img: "llave contacto ybr 125 chino.jpeg", desc: "" },
+            { id:44, nombre: "lubricante cadena kanton", precio: "12.500", img: "lubricante cadena kanton.jpeg", desc: "" },
+            { id:45, nombre: "luz rbg control remoto 12v off road", precio: "12.500", img: "luz rbg control remoto 12v off road.jpeg", desc: "" },
+            { id:46, nombre: "Manillar de freno Smash 110", precio: "12.500", img: "Manillar de freno smash 110.jpeg", desc: "" },
+            { id:47, nombre: "porta corona 110", precio: "12.500", img: "porta corona 110.jpeg", desc: "" },
+            { id:48, nombre: "ruleman6301", precio: "12.500", img: "ruleman6301.jpeg", desc: "" },
+            { id:49, nombre: "tapa cilindro completa Rx 150", precio: "12.500", img: "tapa cilindro completa rx 150.jpeg", desc: "" },
+            { id:50, nombre: "tapa cilindro Titan 150", precio: "12.500", img: "tapa cilindro titan 150.jpeg", desc: "" },
+            { id:51, nombre: "tecla arranque futura 110", precio: "12.500", img: "tecla arranque futura 110.jpeg", desc: "" },
+            { id:52, nombre: "tecla arranque Smash 110", precio: "12.500", img: "tecla arranque smash 110.jpeg", desc: "" },
+            { id:53, nombre: "tecla bocina futura 110", precio: "12.500", img: "tecla bocina futura 110.jpeg", desc: "" },
+            { id:54, nombre: "tecla bocina Smash110", precio: "12.500", img: "tecla bocina smash 110.jpeg", desc: "" },
+            { id:55, nombre: "tecla giro futura blitz110", precio: "12.500", img: "tecla de giro futura blitz 110.jpeg", desc: "" },
+            { id:56, nombre: "tecla luz alta,baja Smash110", precio: "12.500", img: "tecla luces alta baja smash 110.jpeg", desc: "" },
+            { id:57, nombre: "tecla luz posicion futura Blitz110", precio: "12.500", img: "tecla luz posicion futura blitz 110.jpeg", desc: "" },
+            { id:58, nombre: "", precio: "12.500", img: "", desc: "" },
+            { id:59, nombre: "", precio: "12.500", img: "", desc: "" },
+            { id:60, nombre: "", precio: "12.500", img: "", desc: "" },
+            { id:61, nombre: "", precio: "12.500", img: "", desc: "" },
+            { id:62, nombre: "", precio: "12.500", img: "", desc: "" },
+            { id:63, nombre: "", precio: "12.500", img: "", desc: "" },
+            { id:64,nombre: "", precio: "12.500", img: "", desc: "" },
+            { id:65, nombre: "", precio: "12.500", img: "", desc: "" },
+
+
+            
+
+            
+      
+        ];
+
+        // --- 3. LÓGICA DE CARGA ---
+        function cargar(lista) {
+            const contenedor = document.getElementById('catalogo');
+            contenedor.innerHTML = "";
+            lista.forEach(p => {
+                const mensaje = encodeURIComponent(`¡Hola ${miNombre}! Me interesa el repuesto: ${p.nombre} ($${p.precio}). ¿Tienen stock?`);
+                contenedor.innerHTML += `
+                    <div class="card">
+                        <img src="${p.img}" alt="${p.nombre}">
+                        <h3>${p.nombre}</h3>
+                        <p>${p.desc}</p>
+                        <div class="price">$${p.precio}</div>
+                        <a href=" https://wa.me/5491131284700?text=${mensaje}" target="_blank" class="btn-ws">
+                            <i class="fab fa-whatsapp"></i> Consultar a ${miNombre}
+                        </a>
+                    </div>
+                `;
+            });
+        }
+
+        // --- 4. BUSCADOR ---
+        function filtrar() {
+            const term = document.getElementById('buscador').value.toLowerCase();
+            const filtrados = productos.filter(p => p.nombre.toLowerCase().includes(term));
+            cargar(filtrados);
+        }
+
+        // --- 5. BOTÓN SUBIR ---
+        window.onscroll = () => {
+            document.getElementById('btn-subir').style.display = window.scrollY > 400 ? "block" : "none";
+        };
+        document.getElementById('btn-subir').onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
+
+        // Inicio
+        cargar(productos);
+    </script>
+</body>
+</html>
